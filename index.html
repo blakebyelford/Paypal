@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blake Elford // Built for Always On — PayPal Performance Marketing</title>
+<meta name="description" content="A custom portfolio by Blake Elford for the Senior Specialist, Performance Marketing role on PayPal's Always On team." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* PayPal-inspired palette */
+    --navy-deepest: #001a3d;
+    --navy: #003087;
+    --blue: #0070ba;
+    --blue-bright: #009cde;
+    --blue-light: #29b6ff;
+    --white: #ffffff;
+    --paper: #f6f9fc;
+    --paper-warm: #fafbfd;
+    --ink: #00112e;
+    --ink-soft: #2c3e63;
+    --ink-soft-2: #5a6b87;
+    --line: #dde4ee;
+    --line-soft: #ecf0f7;
+    --gold: #ffd140;
+    --pop-cyan: #00d4ff;
+    --green: #00b07a;
+
+    /* Type */
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Geist', system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+    /* Spacing */
+    --gutter: clamp(1.25rem, 3vw, 3rem);
+    --section-y: clamp(5rem, 10vw, 9rem);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--paper-warm);
+    line-height: 1.55;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--navy); color: var(--white); }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ============ TOP PROGRESS BAR ============ */
+  .progress {
+    position: fixed; top: 0; left: 0; right: 0; height: 3px;
+    background: transparent; z-index: 100;
+  }
+  .progress::after {
+    content: ''; position: absolute; top: 0; left: 0; height: 100%;
+    width: var(--p, 0%);
+    background: linear-gradient(90deg, var(--navy), var(--blue-bright), var(--pop-cyan));
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(0,156,222,0.5);
+  }
+
+  /* ============ LEFT RIBBON ============ */
+  .ribbon-wrap {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 72px;
+    z-index: 50; pointer-events: none;
+    display: flex; align-items: stretch;
+  }
+  .ribbon-wrap svg { width: 100%; height: 100%; }
+  .ribbon-pulse {
+    position: absolute; left: 36px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--pop-cyan);
+    box-shadow: 0 0 0 4px rgba(0,212,255,0.2), 0 0 20px var(--pop-cyan);
+    transform: translate(-50%, -50%);
+    top: var(--pulse-y, 10%);
+    transition: top 0.15s linear;
+  }
+  .ribbon-pulse::after {
+    content: ''; position: absolute; inset: -8px; border-radius: 50%;
+    background: var(--pop-cyan); opacity: 0.3;
+    animation: pulse 2s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  @media (max-width: 900px) {
+    .ribbon-wrap { width: 32px; }
+    .ribbon-pulse { left: 16px; width: 10px; height: 10px; }
+  }
+
+  /* ============ DASHBOARD WIDGET ============ */
+  .dashboard {
+    position: fixed; top: 24px; right: 24px;
+    width: 300px; z-index: 90;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px 14px;
+    box-shadow: 0 12px 40px -12px rgba(0,28,68,0.18), 0 2px 4px rgba(0,28,68,0.04);
+    backdrop-filter: blur(20px);
+    font-family: var(--font-mono);
+    transform: translateY(0);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .dashboard.tucked { transform: translateY(-200%); }
+
+  .dash-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 12px;
+  }
+  .dash-title {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.16em;
+    color: var(--ink-soft); text-transform: uppercase;
+  }
+  .dash-live {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 600; color: var(--green);
+    letter-spacing: 0.08em;
+  }
+  .dash-live::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(0,176,122,0.6);
+    animation: liveBlink 2s ease-out infinite;
+  }
+  @keyframes liveBlink {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,176,122,0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(0,176,122,0); }
+  }
+
+  .dash-stat {
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: baseline; gap: 8px;
+    padding: 6px 0;
+  }
+  .dash-stat-label {
+    font-size: 10.5px; color: var(--ink-soft-2);
+    letter-spacing: 0.04em; font-weight: 500;
+  }
+  .dash-stat-value {
+    font-size: 15px; font-weight: 600; color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dash-section {
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--line-soft);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; letter-spacing: 0.1em; color: var(--ink-soft-2);
+  }
+  .dash-section-name { color: var(--navy); font-weight: 600; }
+
+  @media (max-width: 760px) {
+    .dashboard { width: calc(100vw - 24px); right: 12px; top: 12px; padding: 10px 12px; }
+    .dash-stat-value { font-size: 13px; }
+  }
+
+  /* ============ LAYOUT ============ */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    padding-left: calc(var(--gutter) + 72px);
+  }
+  @media (max-width: 900px) {
+    .container { padding-left: calc(var(--gutter) + 32px); }
+  }
+
+  section { padding: var(--section-y) 0; position: relative; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--blue);
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--blue);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    color: var(--ink);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 5rem; padding-bottom: 6rem;
+    position: relative;
+  }
+
+  .hero-status {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(0,176,122,0.08);
+    border: 1px solid rgba(0,176,122,0.2);
+    color: var(--green);
+    padding: 8px 16px; border-radius: 100px;
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s 0.1s both ease-out;
+  }
+  .hero-status::before {
+    content: ''; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green);
+    animation: liveBlink 2s ease-out infinite;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.2s both ease-out;
+  }
+  .hero h1 .name-row {
+    display: block;
+    color: var(--ink);
+  }
+  .hero h1 .built-row {
+    display: block;
+    color: var(--navy);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(120deg, var(--navy) 0%, var(--blue-bright) 60%, var(--pop-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    color: var(--ink-soft);
+    max-width: 720px;
+    line-height: 1.5;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.4s both ease-out;
+  }
+  .hero-sub strong { color: var(--ink); font-weight: 600; }
+
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    animation: fadeUp 0.8s 0.6s both ease-out;
+    max-width: 720px;
+  }
+  .hero-meta-item {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .hero-meta-label {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ink-soft-2);
+  }
+  .hero-meta-value {
+    font-size: 15px; font-weight: 500; color: var(--ink);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 32px; right: var(--gutter);
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-soft-2);
+    display: flex; align-items: center; gap: 12px;
+    animation: fadeUp 0.8s 0.8s both ease-out;
+  }
+  .hero-scroll-line {
+    width: 60px; height: 1px; background: var(--ink-soft-2); position: relative;
+    overflow: hidden;
+  }
+  .hero-scroll-line::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--blue);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ SECTION: THE BRIEF ============ */
+  .brief {
+    background: var(--white);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .brief-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .brief-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  .brief h2 {
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .brief h2 em { font-style: italic; color: var(--blue); font-weight: 500; }
+
+  .brief-body p {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+  .brief-body p strong { color: var(--ink); font-weight: 600; }
+
+  .brief-pillars {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px; background: var(--line-soft);
+    margin-top: 2.5rem;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px; overflow: hidden;
+  }
+  @media (max-width: 700px) { .brief-pillars { grid-template-columns: 1fr; } }
+  .brief-pillar {
+    background: var(--white); padding: 1.5rem 1.25rem;
+  }
+  .brief-pillar-num {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--blue); font-weight: 600; letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .brief-pillar-title {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: 1rem; color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .brief-pillar-text {
+    font-size: 13.5px; color: var(--ink-soft-2); line-height: 1.45;
+  }
+
+  /* ============ SECTION: METRICS ============ */
+  .metrics {
+    background: var(--paper-warm);
+  }
+  .metrics-head {
+    display: flex; justify-content: space-between; align-items: end;
+    flex-wrap: wrap; gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .metrics h2 {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1;
+    max-width: 700px;
+  }
+  .metrics-tag {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--ink-soft-2); letter-spacing: 0.12em; text-transform: uppercase;
+    border: 1px solid var(--line); padding: 6px 12px; border-radius: 100px;
+  }
+
+  .metric-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 16px; overflow: hidden;
+  }
+  @media (max-width: 900px) { .metric-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .metric-grid { grid-template-columns: 1fr; } }
+
+  .metric {
+    background: var(--white);
+    padding: 2.25rem 1.75rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease;
+  }
+  .metric.live { background: linear-gradient(180deg, var(--white) 0%, #f0f7fd 100%); }
+  .metric.live::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--navy), var(--blue-bright));
+  }
+  .metric-label {
+    font-family: var(--font-mono); font-size: 10.5px;
+    color: var(--ink-soft-2); letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .metric-value {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+    line-height: 1; color: var(--navy);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.6rem;
+  }
+  .metric-context {
+    font-size: 13px; color: var(--ink-soft); line-height: 1.45;
+  }
+
+  /* ============ SECTION: EXPERIMENTS ============ */
+  .experiments {
+    background: var(--white);
+    border-top: 1px solid var(--line-soft);
+  }
+  .experiments-head {
+    margin-bottom: 4rem;
+    max-width: 800px;
+  }
+  .experiments h2 {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+  .experiments-lead {
+    font-size: 1.1rem; color: var(--ink-soft); line-height: 1.55;
+    max-width: 640px;
+  }
+
+  .exp-list {
+    display: flex; flex-direction: column;
+    gap: 2.5rem;
+  }
+  .exp-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 2.25rem 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    position: relative;
+    overflow: hidden;
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .exp-card.in { opacity: 1; transform: translateY(0); }
+  .exp-card:nth-child(even).in { transform: translateY(0); }
+  .exp-card:hover {
+    border-color: var(--blue-bright);
+    box-shadow: 0 12px 40px -16px rgba(0,112,186,0.25);
+  }
+
+  @media (max-width: 800px) {
+    .exp-card { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.75rem 1.5rem; }
+  }
+
+  .exp-num {
+    font-family: var(--font-mono); font-size: 12px;
+    font-weight: 600; letter-spacing: 0.14em;
+    color: var(--blue);
+    background: var(--white);
+    border: 1px solid var(--line);
+    width: 64px; height: 64px;
+    border-radius: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    line-height: 1;
+  }
+  .exp-num span:first-child { font-size: 9px; color: var(--ink-soft-2); margin-bottom: 4px; }
+  .exp-num span:last-child { font-size: 18px; color: var(--navy); font-weight: 700; }
+
+  .exp-body { display: flex; flex-direction: column; gap: 1rem; }
+
+  .exp-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .exp-row {
+    display: grid; grid-template-columns: 100px 1fr;
+    gap: 1rem; align-items: start;
+    padding: 0.5rem 0;
+  }
+  @media (max-width: 600px) {
+    .exp-row { grid-template-columns: 1fr; gap: 4px; padding: 0.25rem 0; }
+  }
+  .exp-row-label {
+    font-family: var(--font-mono); font-size: 10.5px;
+    color: var(--ink-soft-2); letter-spacing: 0.14em; text-transform: uppercase;
+    padding-top: 4px;
+  }
+  .exp-row-value {
+    font-size: 15px; color: var(--ink); line-height: 1.5;
+  }
+  .exp-row.result .exp-row-value {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .exp-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .exp-tag {
+    font-family: var(--font-mono); font-size: 10.5px;
+    padding: 4px 10px; border-radius: 100px;
+    background: var(--white); border: 1px solid var(--line);
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+
+  /* SHIPPED stamp */
+  .exp-stamp {
+    align-self: start;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    opacity: 0; transform: scale(0.6) rotate(-12deg);
+    transition: opacity 0.5s ease 0.6s, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s;
+  }
+  .exp-card.in .exp-stamp { opacity: 1; transform: scale(1) rotate(-6deg); }
+  .exp-stamp-circle {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--font-mono); text-transform: uppercase;
+    box-shadow: 0 6px 24px -8px rgba(0,176,122,0.5);
+    border: 2px solid var(--green);
+    position: relative;
+  }
+  .exp-stamp-circle::before {
+    content: ''; position: absolute; inset: 4px;
+    border: 1.5px dashed rgba(255,255,255,0.6); border-radius: 50%;
+  }
+  .exp-stamp-text {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  }
+  .exp-stamp-check {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 700;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 800px) {
+    .exp-stamp { align-self: end; flex-direction: row; align-items: center; }
+    .exp-stamp-circle { width: 72px; height: 72px; }
+  }
+
+  /* ============ SECTION: AI EDGE (DARK) ============ */
+  .ai-edge {
+    background: var(--navy-deepest);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .ai-edge::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 800px 400px at 20% 10%, rgba(0,156,222,0.15), transparent 60%),
+      radial-gradient(ellipse 600px 400px at 90% 90%, rgba(0,212,255,0.1), transparent 60%);
+    pointer-events: none;
+  }
+  .ai-edge::after {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .ai-edge .container { position: relative; z-index: 2; }
+
+  .ai-edge .eyebrow { color: var(--pop-cyan); }
+  .ai-edge .eyebrow::before { background: var(--pop-cyan); }
+
+  .ai-head {
+    max-width: 900px;
+    margin-bottom: 5rem;
+  }
+  .ai-edge h2 {
+    color: var(--white);
+    font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+    line-height: 1;
+    margin-bottom: 1.75rem;
+  }
+  .ai-edge h2 em {
+    font-style: italic; font-weight: 500;
+    background: linear-gradient(120deg, var(--blue-bright), var(--pop-cyan));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .ai-lead {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.55;
+    max-width: 700px;
+  }
+  .ai-lead strong { color: var(--white); font-weight: 600; }
+
+  /* Agent visualization */
+  .agent-system {
+    display: grid;
+    grid-template-columns: 1fr 360px 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin: 4rem 0 3rem;
+    min-height: 460px;
+  }
+  @media (max-width: 1000px) {
+    .agent-system { grid-template-columns: 1fr; gap: 2rem; min-height: 0; }
+  }
+
+  .agent-col {
+    display: flex; flex-direction: column; gap: 1.25rem;
+  }
+
+  .agent-chip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 16px;
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+    opacity: 0; transform: translateY(20px);
+  }
+  .agent-system.in .agent-chip { opacity: 1; transform: translateY(0); transition: all 0.6s ease var(--d, 0s); }
+  .agent-chip:hover {
+    background: rgba(0,156,222,0.1);
+    border-color: var(--blue-bright);
+    transform: translateY(-2px) !important;
+  }
+  .agent-chip-role {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--pop-cyan); margin-bottom: 4px;
+  }
+  .agent-chip-output {
+    font-size: 14px; color: var(--white); font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .agent-hub {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 360px;
+    margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .agent-hub-ring {
+    position: absolute; inset: 0;
+    border: 1px solid rgba(0,156,222,0.3);
+    border-radius: 50%;
+    animation: spin 30s linear infinite;
+  }
+  .agent-hub-ring:nth-child(2) {
+    inset: 14%; border-color: rgba(0,212,255,0.2);
+    animation: spin 22s linear infinite reverse;
+  }
+  .agent-hub-ring:nth-child(3) {
+    inset: 28%; border-color: rgba(255,255,255,0.08);
+    animation: spin 16s linear infinite;
+  }
+  .agent-hub-ring::before {
+    content: ''; position: absolute; top: -4px; left: 50%;
+    width: 8px; height: 8px; background: var(--pop-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 16px var(--pop-cyan);
+    transform: translateX(-50%);
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  .agent-hub-core {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    padding: 1rem;
+  }
+  .agent-hub-label {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--pop-cyan); margin-bottom: 0.5rem;
+  }
+  .agent-hub-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .agent-hub-flow {
+    font-family: var(--font-mono); font-size: 9.5px;
+    color: rgba(255,255,255,0.5); letter-spacing: 0.16em;
+    margin-top: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .ai-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 4rem;
+  }
+  @media (max-width: 800px) {
+    .ai-stats { grid-template-columns: 1fr 1fr; }
+  }
+  .ai-stat {
+    background: rgba(0,28,68,0.6);
+    backdrop-filter: blur(6px);
+    padding: 1.5rem 1.25rem;
+  }
+  .ai-stat-num {
+    font-family: var(--font-display); font-size: 2.25rem; font-weight: 600;
+    color: var(--pop-cyan); line-height: 1;
+    margin-bottom: 0.4rem; letter-spacing: -0.02em;
+  }
+  .ai-stat-label {
+    font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.4;
+  }
+
+  .ai-callout {
+    margin-top: 3rem;
+    padding: 1.75rem 2rem;
+    background: linear-gradient(120deg, rgba(0,48,135,0.6), rgba(0,156,222,0.15));
+    border: 1px solid rgba(0,156,222,0.3);
+    border-radius: 14px;
+    display: flex; gap: 1.5rem; align-items: center;
+  }
+  @media (max-width: 700px) { .ai-callout { flex-direction: column; align-items: flex-start; } }
+  .ai-callout-quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.35;
+    flex: 1;
+    letter-spacing: -0.015em;
+  }
+  .ai-callout-quote em {
+    background: linear-gradient(120deg, var(--blue-bright), var(--pop-cyan));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+  }
+  .ai-callout-attr {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--pop-cyan); letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ============ SECTION: WHY PAYPAL ============ */
+  .why {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+  .why h2 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1;
+  }
+  .why h2 em {
+    font-style: italic;
+    color: var(--blue);
+    font-weight: 500;
+  }
+
+  .why-points {
+    display: flex; flex-direction: column;
+    gap: 2rem;
+  }
+  .why-point {
+    display: grid; grid-template-columns: 56px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .why-point-num {
+    font-family: var(--font-mono); font-size: 14px;
+    color: var(--blue); font-weight: 600; letter-spacing: 0.06em;
+    padding-top: 6px;
+  }
+  .why-point-body {
+    border-left: 1px solid var(--line);
+    padding-left: 1.25rem;
+  }
+  .why-point-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem; font-weight: 600;
+    color: var(--ink); margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .why-point-text {
+    font-size: 15.5px; color: var(--ink-soft); line-height: 1.55;
+  }
+  .why-point-text strong { color: var(--ink); font-weight: 600; }
+
+  /* ============ SECTION: CONTACT ============ */
+  .contact {
+    background: var(--white);
+    padding: var(--section-y) 0 calc(var(--section-y) - 2rem);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; gap: 2rem; align-items: start; } }
+
+  .contact h2 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .contact h2 em {
+    font-style: italic;
+    background: linear-gradient(120deg, var(--navy), var(--blue-bright));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 500;
+  }
+
+  .contact-list {
+    display: flex; flex-direction: column;
+    gap: 0;
+  }
+  .contact-item {
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding-left 0.2s ease;
+    color: var(--ink);
+  }
+  .contact-item:hover { padding-left: 0.75rem; }
+  .contact-item:hover .contact-arrow { transform: translateX(4px); color: var(--blue); }
+  .contact-label {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+    color: var(--ink-soft-2); letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .contact-value { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .contact-arrow {
+    font-family: var(--font-mono); font-size: 16px;
+    color: var(--ink-soft-2);
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--navy-deepest);
+    color: rgba(255,255,255,0.6);
+    padding: 3rem 0 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  footer::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-bright), transparent);
+  }
+  .footer-row {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-mark {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: 1.5rem; color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .footer-mark em {
+    font-style: italic; font-weight: 500;
+    color: var(--blue-bright);
+  }
+  .footer-links {
+    display: flex; gap: 1.75rem;
+    font-family: var(--font-mono); font-size: 11.5px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .footer-links a:hover { color: var(--pop-cyan); }
+  .footer-disclaimer {
+    margin-top: 2rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-family: var(--font-mono); font-size: 10.5px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.04em;
+    line-height: 1.55;
+  }
+
+  /* ============ REVEAL UTILITY ============ */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top progress bar -->
+<div class="progress" id="progress"></div>
+
+<!-- Left ribbon -->
+<div class="ribbon-wrap" aria-hidden="true">
+  <svg viewBox="0 0 72 1000" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="ribbon-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#003087" stop-opacity="0.9"/>
+        <stop offset="50%" stop-color="#0070ba" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.9"/>
+      </linearGradient>
+      <linearGradient id="ribbon-grad-2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0070ba" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#009cde" stop-opacity="0.4"/>
+      </linearGradient>
+    </defs>
+    <!-- Soft background wave -->
+    <path d="M 36 0 Q 14 60, 36 130 T 36 260 T 36 390 T 36 520 T 36 650 T 36 780 T 36 910 T 36 1000"
+          stroke="url(#ribbon-grad-2)" stroke-width="22" fill="none" opacity="0.5"/>
+    <!-- Primary wave -->
+    <path d="M 36 0 Q 50 70, 36 140 T 36 280 T 36 420 T 36 560 T 36 700 T 36 840 T 36 1000"
+          stroke="url(#ribbon-grad)" stroke-width="3" fill="none"/>
+    <!-- Inner thin line -->
+    <path d="M 36 0 L 36 1000"
+          stroke="rgba(0,156,222,0.15)" stroke-width="1" fill="none"/>
+  </svg>
+  <div class="ribbon-pulse" id="ribbon-pulse"></div>
+</div>
+
+<!-- Dashboard Widget -->
+<aside class="dashboard" id="dashboard">
+  <div class="dash-header">
+    <div class="dash-title">Performance Index</div>
+    <div class="dash-live">LIVE</div>
+  </div>
+  <div class="dash-stat">
+    <span class="dash-stat-label">Pipeline (single send)</span>
+    <span class="dash-stat-value" data-counter data-target="670" data-prefix="$" data-suffix="K">$0K</span>
+  </div>
+  <div class="dash-stat">
+    <span class="dash-stat-label">CPL reduction</span>
+    <span class="dash-stat-value" data-counter data-target="90" data-suffix="%">0%</span>
+  </div>
+  <div class="dash-stat">
+    <span class="dash-stat-label">Series A raised</span>
+    <span class="dash-stat-value" data-counter data-target="18" data-prefix="$" data-suffix="M">$0M</span>
+  </div>
+  <div class="dash-stat">
+    <span class="dash-stat-label">Conf. opps (2025)</span>
+    <span class="dash-stat-value" data-counter data-target="10" data-prefix="$" data-suffix="M+">$0M+</span>
+  </div>
+  <div class="dash-section">
+    <span>SECTION</span>
+    <span class="dash-section-name" id="dash-section-name">01 / Hero</span>
+  </div>
+</aside>
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-section="01 / Hero">
+  <div class="container">
+    <div class="hero-status">ALWAYS ON • ACCEPTING BRIEFS</div>
+    <h1>
+      <span class="name-row">Blake Elford,</span>
+      <span class="built-row">built for <span class="accent">Always On.</span></span>
+    </h1>
+    <p class="hero-sub">
+      A custom site for the <strong>Senior Specialist, Performance Marketing</strong> role on PayPal's Always On Marketing team. Six years of building demand engines, shipping experiments, and using AI to do the work of a small agency. Here is the case in about ninety seconds.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Role</span>
+        <span class="hero-meta-value">Sr. Specialist, Performance Marketing</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Candidate</span>
+        <span class="hero-meta-value">Blake W. Elford • Chicago</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Status</span>
+        <span class="hero-meta-value">Open and ready to go</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll to run</span>
+    <span class="hero-scroll-line"></span>
+  </div>
+</section>
+
+<!-- ============ THE BRIEF ============ -->
+<section class="brief" data-section="02 / The Brief">
+  <div class="container">
+    <div class="brief-grid">
+      <div class="reveal">
+        <div class="eyebrow">The brief</div>
+        <h2>Built for the <em>engine room.</em></h2>
+      </div>
+      <div class="brief-body reveal">
+        <p>
+          The Always On team is the engine room of PayPal marketing. It is not the brand campaign team, it is the team that keeps everything running, optimizing, and learning. <strong>That is where I do my best work.</strong>
+        </p>
+        <p>
+          I built a marketing engine from zero at Fuel Me through an $18M Series A. I rebuilt one at Life Fitness for two of the largest verticals in commercial fitness, a combined $418M serviceable market. In both seats, the work was the same: ship experiments, read the signal, optimize, share what worked, repeat.
+        </p>
+        <p>
+          The PayPal JD calls out three things that map directly to how I already work today. Each one has a section below.
+        </p>
+        <div class="brief-pillars">
+          <div class="brief-pillar">
+            <div class="brief-pillar-num">JD &rarr; ME</div>
+            <div class="brief-pillar-title">Leveraging AI tools</div>
+            <div class="brief-pillar-text">Built a 10-agent workflow modeled after ad agency roles. Already shipping with it.</div>
+          </div>
+          <div class="brief-pillar">
+            <div class="brief-pillar-num">JD &rarr; ME</div>
+            <div class="brief-pillar-title">Experiment briefs &amp; testing</div>
+            <div class="brief-pillar-text">Wrote, ran, and reported on tests that drove $670K, $378K, and a 90% CPL drop.</div>
+          </div>
+          <div class="brief-pillar">
+            <div class="brief-pillar-num">JD &rarr; ME</div>
+            <div class="brief-pillar-title">Agency &amp; creative liaison</div>
+            <div class="brief-pillar-text">Coordinated agencies, offshore teams, and in-house creative across full-funnel programs.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METRICS ============ -->
+<section class="metrics" data-section="03 / The Numbers">
+  <div class="container">
+    <div class="metrics-head">
+      <div>
+        <div class="eyebrow reveal">By the numbers</div>
+        <h2 class="reveal">The work that <em>actually shipped.</em></h2>
+      </div>
+      <div class="metrics-tag reveal">// Verified outcomes</div>
+    </div>
+    <div class="metric-grid reveal">
+      <div class="metric live">
+        <div class="metric-label">Pipeline / single campaign</div>
+        <div class="metric-value">$670K+</div>
+        <div class="metric-context">From an 8K-contact Pardot send with personalized seller execution. 34 new opportunities.</div>
+      </div>
+      <div class="metric live">
+        <div class="metric-label">Cost per lead reduction</div>
+        <div class="metric-value">90%</div>
+        <div class="metric-context">$900 to $90 by diagnosing keyword + intent misalignment, not by changing bids.</div>
+      </div>
+      <div class="metric live">
+        <div class="metric-label">Series A funding raised</div>
+        <div class="metric-value">$18M</div>
+        <div class="metric-context">As sole in-house marketer at Fuel Me, from early stage through institutional round.</div>
+      </div>
+      <div class="metric live">
+        <div class="metric-label">Conference-attributed opps</div>
+        <div class="metric-value">$10M+</div>
+        <div class="metric-context">Across 10+ events in 2025, plus $1.4M already attributed in early 2026.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIMENTS ============ -->
+<section class="experiments" data-section="04 / Experiments">
+  <div class="container">
+    <div class="experiments-head">
+      <div class="eyebrow reveal">Experiments shipped</div>
+      <h2 class="reveal">Four briefs. Four ships. Four reads.</h2>
+      <p class="experiments-lead reveal">
+        Performance marketing is a writing job before it is a media job. Every program below started as a hypothesis, a treatment, and a measurable outcome. This is what writing experiment briefs and reporting back looks like in practice.
+      </p>
+    </div>
+
+    <div class="exp-list">
+
+      <article class="exp-card">
+        <div class="exp-num"><span>EXP</span><span>01</span></div>
+        <div class="exp-body">
+          <h3 class="exp-title">MUH Warranty Promotion // Personalized Seller Activation</h3>
+          <div class="exp-row">
+            <div class="exp-row-label">Hypothesis</div>
+            <div class="exp-row-value">Personalized sends from individual sellers will outperform a generic marketing blast for a high-consideration warranty offer.</div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-row-label">Treatment</div>
+            <div class="exp-row-value">Built a Pardot Engagement Studio workflow, sourced 8K+ contacts via Salesforce + ZoomInfo enrichment, partnered with 3 inside sellers to send from their own accounts.</div>
+          </div>
+          <div class="exp-row result">
+            <div class="exp-row-label">Result</div>
+            <div class="exp-row-value">34 new opps. $670K+ in attributed pipeline.</div>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">PARDOT</span>
+            <span class="exp-tag">ABM</span>
+            <span class="exp-tag">LIFECYCLE</span>
+            <span class="exp-tag">SALES ENABLEMENT</span>
+          </div>
+        </div>
+        <div class="exp-stamp">
+          <div class="exp-stamp-circle">
+            <div class="exp-stamp-text">Status</div>
+            <div class="exp-stamp-text">Shipped</div>
+            <div class="exp-stamp-check">&#10003;</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-num"><span>EXP</span><span>02</span></div>
+        <div class="exp-body">
+          <h3 class="exp-title">CapEx Seasonality Play // Activating an Untapped Buying Window</h3>
+          <div class="exp-row">
+            <div class="exp-row-label">Hypothesis</div>
+            <div class="exp-row-value">There is a CapEx planning cycle in hospitality and MUH that no one in the segment is activating against. Right offer + right CTA + personalized seller send = pipeline.</div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-row-label">Treatment</div>
+            <div class="exp-row-value">Two-touch personalized sequence to ~18K contacts. Introduced Microsoft Bookings as a new low-friction CTA, onboarded all reps. Sends originated from key account managers, not marketing.</div>
+          </div>
+          <div class="exp-row result">
+            <div class="exp-row-label">Result</div>
+            <div class="exp-row-value">~$378K combined attributed pipeline. New seasonal motion now part of the playbook.</div>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">SEQUENCING</span>
+            <span class="exp-tag">CTA TEST</span>
+            <span class="exp-tag">SEASONALITY</span>
+            <span class="exp-tag">FIELD ACTIVATION</span>
+          </div>
+        </div>
+        <div class="exp-stamp">
+          <div class="exp-stamp-circle">
+            <div class="exp-stamp-text">Status</div>
+            <div class="exp-stamp-text">Shipped</div>
+            <div class="exp-stamp-check">&#10003;</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-num"><span>EXP</span><span>03</span></div>
+        <div class="exp-body">
+          <h3 class="exp-title">Paid Search Turnaround // Keyword + Intent Diagnostic</h3>
+          <div class="exp-row">
+            <div class="exp-row-label">Hypothesis</div>
+            <div class="exp-row-value">Cost per lead is a keyword and intent problem, not a bid problem. Optimizing budget allocation will not fix a structural mismatch between query and offer.</div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-row-label">Treatment</div>
+            <div class="exp-row-value">Audited intent across the full keyword set, restructured around buyer-stage intent groups, ran the optimization plan through an offshore execution team with weekly read-outs.</div>
+          </div>
+          <div class="exp-row result">
+            <div class="exp-row-label">Result</div>
+            <div class="exp-row-value">CPL dropped from ~$900 to ~$90. Lead quality up.</div>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">PAID MEDIA</span>
+            <span class="exp-tag">DIAGNOSTIC</span>
+            <span class="exp-tag">OFFSHORE OPS</span>
+            <span class="exp-tag">SEARCH</span>
+          </div>
+        </div>
+        <div class="exp-stamp">
+          <div class="exp-stamp-circle">
+            <div class="exp-stamp-text">Status</div>
+            <div class="exp-stamp-text">Shipped</div>
+            <div class="exp-stamp-check">&#10003;</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-num"><span>EXP</span><span>04</span></div>
+        <div class="exp-body">
+          <h3 class="exp-title">Funnel-Stage Lifecycle System // From One-Size-Fits-All to Stage-Aware</h3>
+          <div class="exp-row">
+            <div class="exp-row-label">Hypothesis</div>
+            <div class="exp-row-value">Every contact in a 50K-record database receiving the same message is leaving engagement on the table. Stage-appropriate sends will lift performance without adding volume.</div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-row-label">Treatment</div>
+            <div class="exp-row-value">Built a Pardot scoring model using lead scoring, behavioral triggers, and engagement signals to map every contact to awareness, consideration, or purchase. Routed sends accordingly.</div>
+          </div>
+          <div class="exp-row result">
+            <div class="exp-row-label">Result</div>
+            <div class="exp-row-value">Stage-aware lifecycle live. New baseline for every program after.</div>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">LIFECYCLE</span>
+            <span class="exp-tag">SEGMENTATION</span>
+            <span class="exp-tag">PARDOT</span>
+            <span class="exp-tag">MARTECH</span>
+          </div>
+        </div>
+        <div class="exp-stamp">
+          <div class="exp-stamp-circle">
+            <div class="exp-stamp-text">Status</div>
+            <div class="exp-stamp-text">Shipped</div>
+            <div class="exp-stamp-check">&#10003;</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI EDGE (DARK) ============ -->
+<section class="ai-edge" data-section="05 / The AI Edge">
+  <div class="container">
+    <div class="ai-head">
+      <div class="eyebrow reveal">The AI edge</div>
+      <h2 class="reveal">I built an <em>agency</em> instead of hiring one.</h2>
+      <p class="ai-lead reveal">
+        When the brief came in for "A Stay That Moves You", the segment's first full-funnel integrated campaign, there was no agency budget. So I built a <strong>10-agent AI workflow in Claude</strong>, modeled after the actual roles in an ad agency. It is how concept-to-asset went from weeks to days. <strong>This is exactly the work the JD is asking for.</strong>
+      </p>
+    </div>
+
+    <div class="agent-system" id="agent-system">
+      <!-- LEFT COL -->
+      <div class="agent-col">
+        <div class="agent-chip" style="--d: 0.1s">
+          <div class="agent-chip-role">// Strategist</div>
+          <div class="agent-chip-output">Turns the brief into 4 messaging pillars</div>
+        </div>
+        <div class="agent-chip" style="--d: 0.25s">
+          <div class="agent-chip-role">// Researcher</div>
+          <div class="agent-chip-output">Pulls audience, market, and competitive cuts</div>
+        </div>
+        <div class="agent-chip" style="--d: 0.4s">
+          <div class="agent-chip-role">// Brand Voice</div>
+          <div class="agent-chip-output">Holds tone consistent across every output</div>
+        </div>
+      </div>
+
+      <!-- HUB -->
+      <div class="agent-hub">
+        <div class="agent-hub-ring"></div>
+        <div class="agent-hub-ring"></div>
+        <div class="agent-hub-ring"></div>
+        <div class="agent-hub-core">
+          <div class="agent-hub-label">Brief in</div>
+          <div class="agent-hub-text">Campaign<br>Orchestrator</div>
+          <div class="agent-hub-flow">80 / 20 framework</div>
+        </div>
+      </div>
+
+      <!-- RIGHT COL -->
+      <div class="agent-col">
+        <div class="agent-chip" style="--d: 0.55s">
+          <div class="agent-chip-role">// Copywriter</div>
+          <div class="agent-chip-output">Drafts copy across email, web, social, sales</div>
+        </div>
+        <div class="agent-chip" style="--d: 0.7s">
+          <div class="agent-chip-role">// Creative Director</div>
+          <div class="agent-chip-output">Pressure-tests concepts and visual direction</div>
+        </div>
+        <div class="agent-chip" style="--d: 0.85s">
+          <div class="agent-chip-role">// Media Planner</div>
+          <div class="agent-chip-output">Mix, sequencing, and channel-by-channel cadence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-stats reveal">
+      <div class="ai-stat">
+        <div class="ai-stat-num">10</div>
+        <div class="ai-stat-label">Custom AI agents in the workflow</div>
+      </div>
+      <div class="ai-stat">
+        <div class="ai-stat-num">80/20</div>
+        <div class="ai-stat-label">Framework: 80% from agents, 20% human refinement</div>
+      </div>
+      <div class="ai-stat">
+        <div class="ai-stat-num">$0</div>
+        <div class="ai-stat-label">Agency spend on the campaign that used it</div>
+      </div>
+      <div class="ai-stat">
+        <div class="ai-stat-num">DAYS</div>
+        <div class="ai-stat-label">Concept-to-asset cycle, not weeks</div>
+      </div>
+    </div>
+
+    <div class="ai-callout reveal">
+      <div class="ai-callout-quote">
+        "Leveraging AI tools for personalization, ideating and testing new approaches, <em>developing best practices to share out to the broader marketing organization.</em>"
+      </div>
+      <div class="ai-callout-attr">
+        - PayPal JD<br>(also my last 9 months)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY PAYPAL ============ -->
+<section class="why" data-section="06 / Why PayPal">
+  <div class="container">
+    <div class="why-grid">
+      <div class="reveal">
+        <div class="eyebrow">Why PayPal</div>
+        <h2>Three reasons this <em>fits.</em></h2>
+      </div>
+      <div class="why-points">
+        <div class="why-point reveal">
+          <div class="why-point-num">01</div>
+          <div class="why-point-body">
+            <div class="why-point-title">Always On is a craft, not a level.</div>
+            <div class="why-point-text">
+              The title says Senior Specialist. The work is manager-level performance marketing across multiple products and lifecycle moments. <strong>I want to be where the engine actually runs</strong>, not where the press release gets written. Always On is that team.
+            </div>
+          </div>
+        </div>
+        <div class="why-point reveal">
+          <div class="why-point-num">02</div>
+          <div class="why-point-body">
+            <div class="why-point-title">The AI work is already happening on my desk.</div>
+            <div class="why-point-text">
+              Most candidates will <em>talk</em> about using AI for personalization. I <strong>built a 10-agent system and shipped a campaign with it.</strong> If the team is figuring out best practices to share out across the org, I can hand you mine on day one and we can pressure-test it together.
+            </div>
+          </div>
+        </div>
+        <div class="why-point reveal">
+          <div class="why-point-num">03</div>
+          <div class="why-point-body">
+            <div class="why-point-title">B2B rigor + lifecycle thinking, both already there.</div>
+            <div class="why-point-text">
+              Six years translating between buyers and execution. I have built funnel-stage lifecycle programs, written the experiment briefs, monitored post-launch reads, managed agency partners and budgets, and reported up. <strong>The muscle transfers.</strong> The role's two-sided merchant + consumer focus is a learning curve I am ready to climb.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" data-section="07 / Contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Let's run experiments</div>
+        <h2>Let's <em>get</em><br>to work.</h2>
+      </div>
+      <div class="contact-list reveal">
+        <a class="contact-item" href="mailto:blakebyelford@gmail.com">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">blakebyelford@gmail.com</span>
+          <span class="contact-arrow">&rarr;</span>
+        </a>
+        <a class="contact-item" href="tel:+12819288447">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">(281) 928-8447</span>
+          <span class="contact-arrow">&rarr;</span>
+        </a>
+        <a class="contact-item" href="https://linkedin.com/in/blakeelford" target="_blank" rel="noopener">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">linkedin.com/in/blakeelford</span>
+          <span class="contact-arrow">&rarr;</span>
+        </a>
+        <a class="contact-item" href="https://blake-elford-website.vercel.app" target="_blank" rel="noopener">
+          <span class="contact-label">Portfolio</span>
+          <span class="contact-value">blake-elford-website.vercel.app</span>
+          <span class="contact-arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <div class="footer-mark">Blake Elford <em>// Always On</em></div>
+      <div class="footer-links">
+        <a href="#">Top &uarr;</a>
+        <a href="https://blake-elford-website.vercel.app" target="_blank" rel="noopener">Full portfolio</a>
+        <a href="mailto:blakebyelford@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      A custom application asset built specifically for the Senior Specialist, Performance Marketing role at PayPal. Not affiliated with or endorsed by PayPal Holdings, Inc. Created by Blake Elford using a custom AI agent workflow. Single-page HTML, no tracking, no cookies.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============ SCROLL PROGRESS + RIBBON PULSE ============
+  const progress = document.getElementById('progress');
+  const pulse = document.getElementById('ribbon-pulse');
+  const dashboard = document.getElementById('dashboard');
+
+  function onScroll() {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? (scrolled / max) * 100 : 0;
+
+    progress.style.setProperty('--p', pct + '%');
+    pulse.style.setProperty('--pulse-y', Math.min(100, Math.max(2, pct)) + '%');
+
+    // Hide dashboard near the very bottom so it does not overlap footer/contact
+    if (pct > 92) dashboard.classList.add('tucked');
+    else dashboard.classList.remove('tucked');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ============ SECTION TRACKER ============
+  const sections = document.querySelectorAll('[data-section]');
+  const dashSectionName = document.getElementById('dash-section-name');
+
+  const sectionObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > 0.35) {
+        dashSectionName.textContent = e.target.dataset.section;
+      }
+    });
+  }, { threshold: [0.35, 0.6] });
+
+  sections.forEach(s => sectionObs.observe(s));
+
+  // ============ COUNTER ANIMATION ============
+  const counters = document.querySelectorAll('[data-counter]');
+
+  function animateCounter(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = parseFloat(el.dataset.target);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const duration = 1400;
+    const start = performance.now();
+
+    function frame(t) {
+      const p = Math.min(1, (t - start) / duration);
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - p, 3);
+      const v = target * eased;
+      const display = (target >= 100) ? Math.round(v) : v.toFixed(v < 10 && target < 30 ? 0 : 0);
+      el.textContent = prefix + display + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = prefix + Math.round(target) + suffix;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Trigger dashboard counters once metrics section enters view
+  const metricsSection = document.querySelector('.metrics');
+  const metricsObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        counters.forEach(animateCounter);
+        metricsObs.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  if (metricsSection) metricsObs.observe(metricsSection);
+
+  // ============ REVEAL ON SCROLL ============
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(r => revealObs.observe(r));
+
+  // ============ EXPERIMENT CARDS (slide + stamp) ============
+  const expCards = document.querySelectorAll('.exp-card');
+  const expObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        expObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -50px 0px' });
+  expCards.forEach(c => expObs.observe(c));
+
+  // ============ AGENT SYSTEM REVEAL ============
+  const agentSystem = document.getElementById('agent-system');
+  if (agentSystem) {
+    const agentObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          agentSystem.classList.add('in');
+          agentObs.disconnect();
+        }
+      });
+    }, { threshold: 0.25 });
+    agentObs.observe(agentSystem);
+  }
+
+  // ============ MOBILE: hide dashboard if very narrow ============
+  function checkDashboardVisibility() {
+    if (window.innerWidth < 480) {
+      dashboard.style.display = 'none';
+    } else {
+      dashboard.style.display = '';
+    }
+  }
+  checkDashboardVisibility();
+  window.addEventListener('resize', checkDashboardVisibility);
+</script>
+
+</body>
+</html>
